@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CASETIDES — Modern Storage for Modern Biology</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   CSS RESET & BASE
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #F7F6F4;
+  color: #1A1A1A;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: 'Poppins', sans-serif; border: none; background: none; }
+
+/* ============================================================
+   CSS VARIABLES
+   ============================================================ */
+:root {
+  --navy:        #0F1E35;
+  --navy-mid:    #1A3050;
+  --slate-blue:  #5B7290;
+  --sand:        #B5A99A;
+  --slate-gray:  #7A7A7A;
+  --magenta:     #E8175D;
+  --steel:       #5B7290;
+  --pearl:       #F0EFF0;
+  --off-white:   #F7F6F4;
+  --text-dark:   #1A1A1A;
+  --text-light:  #6B6B6B;
+  --radius-btn:  40px;
+  --radius-card: 12px;
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lift: 0 12px 40px rgba(0,0,0,0.15);
+  --transition:  0.3s ease;
+}
+
+/* ============================================================
+   PROMO BANNER
+   ============================================================ */
+.promo-banner {
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  padding: 10px 20px;
+  position: relative;
+  overflow: hidden;
+  z-index: 100;
+}
+.promo-banner__track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+.promo-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.promo-message.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  background: rgba(247,246,244,0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  transition: box-shadow var(--transition);
+}
+.nav.scrolled {
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+.nav__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 64px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.nav__logo {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--navy);
+  text-transform: uppercase;
+  justify-self: start;
+}
+.nav__links {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+.nav__links a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  position: relative;
+  transition: color var(--transition);
+}
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--navy);
+  transition: width var(--transition);
+}
+.nav__links a:hover { color: var(--navy); }
+.nav__links a:hover::after { width: 100%; }
+.nav__actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-self: end;
+}
+.nav__actions button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dark);
+  transition: background var(--transition), color var(--transition);
+  font-size: 16px;
+  position: relative;
+}
+.nav__actions button:hover {
+  background: rgba(15,30,53,0.07);
+  color: var(--navy);
+}
+.cart-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background: var(--magenta);
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0;
+}
+.nav__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav__hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* Mobile nav */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--off-white);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.mobile-menu__close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 28px;
+  color: var(--navy);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 12px 24px 100px;
+}
+/* Radial glow */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(ellipse at center,
+    rgba(91,114,144,0.25) 0%,
+    rgba(91,114,144,0.08) 40%,
+    transparent 70%);
+  pointer-events: none;
+}
+/* Subtle grid texture */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.hero__eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+/* Product Image */
+.hero__product {
+  position: relative;
+  margin-top: -120px;
+  margin-bottom: -110px;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+.hero__product-img {
+  display: block;
+  width: min(600px, 80vw);
+  height: auto;
+  drop-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  filter: drop-shadow(0 24px 60px rgba(0,0,0,0.5));
+}
+.hero__headline {
+  font-size: clamp(32px, 4.5vw, 55px);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  max-width: 700px;
+}
+.hero__sub {
+  font-size: clamp(15px, 1.8vw, 20px);
+  font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+}
+.hero__actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: var(--radius-btn);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.btn--primary {
+  background: #fff;
+  color: var(--navy);
+}
+.btn--primary:hover {
+  background: var(--off-white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.btn--outline {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.4);
+}
+.btn--outline:hover {
+  border-color: #fff;
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+}
+.btn--navy {
+  background: var(--navy);
+  color: #fff;
+}
+.btn--navy:hover {
+  background: var(--navy-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15,30,53,0.3);
+}
+.btn--magenta {
+  background: var(--magenta);
+  color: #fff;
+}
+.btn--magenta:hover {
+  background: #d41452;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232,23,93,0.4);
+}
+/* Scroll indicator */
+.hero__scroll {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.hero__scroll span {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+  animation: scroll-drop 1.5s ease-in-out infinite;
+}
+@keyframes scroll-drop {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ============================================================
+   MARQUEE TRUST BAR
+   ============================================================ */
+.marquee-section {
+  background: #EBEBEA;
+  padding: 16px 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 36px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  white-space: nowrap;
+  gap: 10px;
+}
+.marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--magenta);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   SECTIONS SHARED
+   ============================================================ */
+section { padding: 96px 24px; }
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.section-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-light);
+  margin-top: 10px;
+  letter-spacing: 0.01em;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+/* ============================================================
+   FEATURED PRODUCT CAROUSEL
+   ============================================================ */
+.carousel-section {
+  background: var(--off-white);
+  padding: 96px 0;
+}
+.carousel-section .section-header {
+  padding: 0 24px;
+}
+.carousel-wrapper {
+  position: relative;
+}
+.carousel-track-outer {
+  overflow: hidden;
+  padding: 16px 0 32px;
+}
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  padding: 0 max(24px, calc((100vw - 1200px) / 2));
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.product-card {
+  flex: 0 0 280px;
+  background: #fff;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+.product-card__image {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+/* Individual color backgrounds */
+.product-card--sand .product-card__image    { background: linear-gradient(145deg, #C8BDB3 0%, #B5A99A 100%); }
+.product-card--gray .product-card__image    { background: linear-gradient(145deg, #9A9A9A 0%, #6E6E6E 100%); }
+.product-card--magenta .product-card__image { background: linear-gradient(145deg, #F05080 0%, #E8175D 100%); }
+.product-card--steel .product-card__image   { background: linear-gradient(145deg, #7A90A8 0%, #4A6278 100%); }
+.product-card--pearl .product-card__image   { background: linear-gradient(145deg, #FAFAFA 0%, #E8E7E5 100%); }
+
+.card-case {
+  width: 56px;
+  height: 136px;
+  border-radius: 30px;
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.3),
+    0 20px 50px rgba(0,0,0,0.25),
+    inset -2px 0 6px rgba(0,0,0,0.15);
+}
+.card-case::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+  border-radius: inherit;
+}
+.card-case::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 5px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+}
+.product-card--sand    .card-case { background: linear-gradient(160deg, #A89080, #7A6050); }
+.product-card--gray    .card-case { background: linear-gradient(160deg, #888, #555); }
+.product-card--magenta .card-case { background: linear-gradient(160deg, #FF4080, #C8104A); }
+.product-card--steel   .card-case { background: linear-gradient(160deg, #6A90B0, #3A5878); }
+.product-card--pearl   .card-case { background: linear-gradient(160deg, #F8F8F8, #D8D8D8); }
+
+.product-card__info {
+  padding: 20px 20px 24px;
+}
+.product-card__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.product-card__sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-light);
+  margin-bottom: 14px;
+}
+.product-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.product-card__price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.btn--card {
+  padding: 8px 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius-btn);
+  text-transform: uppercase;
+  background: var(--navy);
+  color: #fff;
+  transition: all var(--transition);
+}
+.btn--card:hover {
+  background: var(--magenta);
+}
+/* Quick Add Overlay */
+.quick-add {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(15,30,53,0.92);
+  backdrop-filter: blur(8px);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(100%);
+  transition: transform var(--transition);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+.product-card:hover .quick-add { transform: translateY(0); }
+.quick-add__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+.color-dots {
+  display: flex;
+  gap: 6px;
+}
+.color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.color-dot:hover {
+  transform: scale(1.2);
+  border-color: #fff;
+}
+.color-dot--sand    { background: #B5A99A; }
+.color-dot--gray    { background: #7A7A7A; }
+.color-dot--magenta { background: #E8175D; }
+.color-dot--steel   { background: #5B7290; }
+.color-dot--pearl   { background: #DEDEDE; border-color: rgba(255,255,255,0.6); }
+
+/* Carousel arrows */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  font-size: 18px;
+  transition: all var(--transition);
+}
+.carousel-arrow:hover {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.carousel-arrow--prev { left: 16px; }
+.carousel-arrow--next { right: 16px; }
+
+/* ============================================================
+   COLOR SWATCHES — FIND YOUR SHADE
+   ============================================================ */
+.swatches-section {
+  background: #fff;
+  text-align: center;
+}
+.swatch-grid {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 48px;
+}
+.swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.swatch-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  transition: all var(--transition);
+  position: relative;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+.swatch-circle::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color var(--transition);
+}
+.swatch-item.active .swatch-circle::after {
+  border-color: var(--navy);
+}
+.swatch-item:hover .swatch-circle {
+  transform: scale(1.08);
+}
+.swatch-circle--sand    { background: radial-gradient(circle at 35% 35%, #C8BDB3, #9A8A7A); }
+.swatch-circle--gray    { background: radial-gradient(circle at 35% 35%, #9A9A9A, #5A5A5A); }
+.swatch-circle--magenta { background: radial-gradient(circle at 35% 35%, #F05080, #C0104A); }
+.swatch-circle--steel   { background: radial-gradient(circle at 35% 35%, #7A90A8, #3A5878); }
+.swatch-circle--pearl   { background: radial-gradient(circle at 35% 35%, #FFFFFF, #D0CFCE); box-shadow: 0 4px 16px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(0,0,0,0.08); }
+.swatch-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  transition: color var(--transition);
+}
+.swatch-item.active .swatch-label { color: var(--navy); }
+.swatch-item:hover .swatch-label { color: var(--text-dark); }
+
+/* ============================================================
+   THE SCIENCE — EDITORIAL SPLIT
+   ============================================================ */
+.science-section {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 600px;
+}
+.science-left {
+  background: var(--navy);
+  padding: 96px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.science-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--magenta);
+  margin-bottom: 20px;
+}
+.science-headline {
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.science-body {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 440px;
+}
+.science-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.science-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.75);
+}
+.science-feature-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--magenta);
+  flex-shrink: 0;
+}
+.science-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  border-bottom: 1.5px solid rgba(255,255,255,0.4);
+  padding-bottom: 2px;
+  transition: border-color var(--transition);
+}
+.science-link:hover { border-color: #fff; }
+.science-right {
+  background: #0A1828;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Molecule dot pattern animation */
+.molecule-canvas {
+  position: absolute;
+  inset: 0;
+}
+.mol-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(91,114,144,0.4);
+  animation: mol-pulse 3s ease-in-out infinite;
+}
+.mol-line {
+  position: absolute;
+  background: rgba(91,114,144,0.15);
+  height: 1px;
+  transform-origin: left center;
+}
+@keyframes mol-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%       { opacity: 0.8; transform: scale(1.1); }
+}
+.science-badge {
+  position: relative;
+  z-index: 2;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(91,114,144,0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+}
+.science-badge-num {
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+.science-badge-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  max-width: 100px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   BESTSELLERS GRID
+   ============================================================ */
+.bestsellers-section {
+  background: var(--off-white);
+}
+.bestsellers-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.bs-card {
+  background: #fff;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition);
+  position: relative;
+  cursor: pointer;
+}
+.bs-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+.bs-card__image {
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.bs-card--1 .bs-card__image { background: linear-gradient(145deg, #F05080, #E8175D); }
+.bs-card--2 .bs-card__image { background: linear-gradient(145deg, #7A90A8, #4A6278); }
+.bs-card--3 .bs-card__image { background: linear-gradient(145deg, #C8BDB3, #9A8A7A); }
+.bs-card--4 .bs-card__image { background: linear-gradient(145deg, #9A9A9A, #6A6A6A); }
+.bs-card--5 .bs-card__image { background: linear-gradient(145deg, #F5F5F5, #D5D5D5); }
+.bs-card--6 .bs-card__image { background: linear-gradient(145deg, #2B4570, #1A3050); }
+.bs-card--7 .bs-card__image { background: linear-gradient(145deg, #E0D8D0, #C0B8B0); }
+
+.bs-case {
+  width: 44px;
+  height: 108px;
+  border-radius: 24px;
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.3),
+    0 16px 40px rgba(0,0,0,0.25);
+}
+.bs-case::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+  border-radius: inherit;
+}
+.bs-card--1 .bs-case { background: linear-gradient(160deg, #FF4080, #C0104A); }
+.bs-card--2 .bs-case { background: linear-gradient(160deg, #6A90B0, #3A5878); }
+.bs-card--3 .bs-case { background: linear-gradient(160deg, #A89080, #7A6050); }
+.bs-card--4 .bs-case { background: linear-gradient(160deg, #888, #555); }
+.bs-card--5 .bs-case { background: linear-gradient(160deg, #F8F8F8, #D0D0D0); }
+.bs-card--6 .bs-case { background: linear-gradient(160deg, #3A5888, #1A3050); }
+.bs-card--7 .bs-case { background: linear-gradient(160deg, #D8D0C8, #A89888); }
+
+/* Quick add overlay on bestseller cards */
+.bs-quick-add {
+  position: absolute;
+  inset: 0;
+  background: rgba(15,30,53,0.88);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.bs-card:hover .bs-quick-add { opacity: 1; }
+.bs-quick-add-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+.bs-color-dots {
+  display: flex;
+  gap: 8px;
+}
+.bs-color-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.bs-color-dot:hover {
+  transform: scale(1.15);
+  border-color: #fff;
+}
+.bs-card__info {
+  padding: 16px 20px 20px;
+}
+.bs-card__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+.bs-card__type {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+.bs-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bs-card__price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ============================================================
+   PRESS BAR
+   ============================================================ */
+.press-section {
+  background: #fff;
+  text-align: center;
+  padding: 64px 24px;
+}
+.press-eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 36px;
+}
+.press-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.press-logo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C0BDBA;
+  transition: color var(--transition);
+}
+.press-logo:hover { color: var(--navy); }
+.press-divider {
+  width: 1px;
+  height: 20px;
+  background: #E0DDD8;
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials-section {
+  background: var(--off-white);
+}
+.testimonials-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.testimonial-card {
+  background: #fff;
+  border-radius: var(--radius-card);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.testimonial-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.testimonial-card:nth-child(2) { transition-delay: 0.1s; }
+.testimonial-card:nth-child(3) { transition-delay: 0.2s; }
+.stars {
+  display: flex;
+  gap: 3px;
+}
+.star {
+  color: #F4C430;
+  font-size: 14px;
+}
+.testimonial-quote {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-dark);
+  line-height: 1.7;
+  font-style: italic;
+  flex: 1;
+}
+.testimonial-author {
+  border-top: 1px solid #F0EDE8;
+  padding-top: 16px;
+}
+.testimonial-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.testimonial-title {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   EMAIL SIGNUP
+   ============================================================ */
+.email-section {
+  background: var(--navy);
+  text-align: center;
+  padding: 96px 24px;
+}
+.email-headline {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.email-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 40px;
+  letter-spacing: 0.02em;
+}
+.email-form {
+  display: flex;
+  gap: 0;
+  max-width: 440px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 40px;
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+.email-form:focus-within {
+  border-color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.1);
+}
+.email-input {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 14px 24px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #fff;
+  outline: none;
+}
+.email-input::placeholder { color: rgba(255,255,255,0.4); }
+.email-submit {
+  padding: 12px 24px;
+  background: var(--magenta);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 40px;
+  margin: 4px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.email-submit:hover { background: #d41452; }
+.email-privacy {
+  margin-top: 16px;
+  font-size: 10px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: #060F1C;
+  padding: 72px 24px 0;
+}
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 64px;
+}
+.footer__brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #fff;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.footer__brand-tagline {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.6;
+  max-width: 220px;
+}
+.footer__col-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 20px;
+}
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer__links a {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  transition: color var(--transition);
+}
+.footer__links a:hover { color: #fff; }
+.social-icons {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+}
+.social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.55);
+  font-size: 14px;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.social-icon:hover {
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+  background: rgba(255,255,255,0.05);
+}
+.footer__bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 20px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer__copy {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.05em;
+}
+.footer__legal {
+  display: flex;
+  gap: 20px;
+}
+.footer__legal a {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.3);
+  transition: color var(--transition);
+}
+.footer__legal a:hover { color: rgba(255,255,255,0.7); }
+
+/* ============================================================
+   FADE IN ANIMATION (scroll observer)
+   ============================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-up:nth-child(2) { transition-delay: 0.1s; }
+.fade-up:nth-child(3) { transition-delay: 0.2s; }
+.fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .science-section { grid-template-columns: 1fr; }
+  .science-right { min-height: 300px; }
+  .bestsellers-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer__inner { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .nav__links { display: none; }
+  .nav__hamburger { display: flex; }
+  .nav__actions .search-btn, .nav__actions .account-btn { display: none; }
+  section { padding: 64px 20px; }
+  .science-left { padding: 64px 28px; }
+  .bestsellers-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: 1fr 1fr; }
+  .press-logos { gap: 24px; }
+  .press-divider { display: none; }
+  .hero__headline { font-size: 32px; }
+  .hero__sub { font-size: 15px; }
+}
+@media (max-width: 480px) {
+  .footer__inner { grid-template-columns: 1fr; }
+  .hero__actions { flex-direction: column; align-items: center; }
+  .hero__actions .btn { width: 100%; max-width: 280px; }
+  .swatch-grid { gap: 20px; }
+  .swatch-circle { width: 56px; height: 56px; }
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--off-white); }
+::-webkit-scrollbar-thumb {
+  background: rgba(15,30,53,0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     1. PROMO BANNER
+     ============================================================ -->
+<div class="promo-banner">
+  <div class="promo-banner__track" style="height:36px; position:relative;">
+    <span class="promo-message active" data-index="0">Free shipping on orders over $75</span>
+    <span class="promo-message" data-index="1">Clinically engineered peptide storage</span>
+    <span class="promo-message" data-index="2">Now available in 5 colorways — Shop the collection</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     2. NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">Casetides</a>
+    <ul class="nav__links">
+      <li><a href="#carousel">Shop</a></li>
+      <li><a href="#swatches">Collections</a></li>
+      <li><a href="#science">The Science</a></li>
+      <li><a href="#bestsellers">About</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="search-btn" title="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+      <button class="account-btn" title="Account">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </button>
+      <button title="Cart" style="position:relative;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="cart-badge">2</span>
+      </button>
+      <div class="nav__hamburger" id="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu__close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="#carousel" onclick="document.getElementById('mobileMenu').classList.remove('open')">Shop</a>
+  <a href="#swatches" onclick="document.getElementById('mobileMenu').classList.remove('open')">Collections</a>
+  <a href="#science" onclick="document.getElementById('mobileMenu').classList.remove('open')">The Science</a>
+  <a href="#bestsellers" onclick="document.getElementById('mobileMenu').classList.remove('open')">About</a>
+</div>
+
+<!-- ============================================================
+     3. HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero__content">
+    <p class="hero__eyebrow">Precision Storage • Premium Design</p>
+    <div class="hero__product">
+      <img
+        class="hero__product-img"
+        src="product-case.png"
+        alt="CaseTides peptide storage case"
+      />
+    </div>
+    <h1 class="hero__headline">Your peptides<br>deserve better.</h1>
+    <p class="hero__sub">Modern storage for modern biology.</p>
+    <div class="hero__actions">
+      <a href="#carousel" class="btn btn--primary">Shop Now</a>
+      <a href="#swatches" class="btn btn--outline">Explore Collections</a>
+    </div>
+  </div>
+  <div class="hero__scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. MARQUEE TRUST BAR
+     ============================================================ -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <!-- First set -->
+    <span class="marquee-item"><span class="marquee-dot"></span>Peptide Approved</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Temp Regulated</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>TSA Compliant</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Airtight Seal</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>5 Colorways</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Free Shipping $75+</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>UV Blocking</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Lab Tested</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>Peptide Approved</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Temp Regulated</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>TSA Compliant</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Airtight Seal</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>5 Colorways</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Free Shipping $75+</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>UV Blocking</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Lab Tested</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     5. FEATURED PRODUCT CAROUSEL
+     ============================================================ -->
+<section class="carousel-section" id="carousel">
+  <div class="section-header fade-up">
+    <p class="section-eyebrow">The Collection</p>
+    <h2 class="section-title">The Case.</h2>
+    <p class="section-sub">One case. Every peptide.</p>
+  </div>
+  <div class="carousel-wrapper">
+    <button class="carousel-arrow carousel-arrow--prev" id="carouselPrev">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <div class="carousel-track-outer">
+      <div class="carousel-track" id="carouselTrack">
+
+        <!-- Sand -->
+        <div class="product-card product-card--sand">
+          <div class="product-card__image">
+            <div class="card-case"></div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__name">The Original Case</p>
+            <p class="product-card__sub">Sand — Limited Run</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">$48.00</span>
+              <button class="btn--card">Shop</button>
+            </div>
+          </div>
+          <div class="quick-add">
+            <span class="quick-add__label">Quick Add</span>
+            <div class="color-dots">
+              <div class="color-dot color-dot--sand"></div>
+              <div class="color-dot color-dot--gray"></div>
+              <div class="color-dot color-dot--magenta"></div>
+              <div class="color-dot color-dot--steel"></div>
+              <div class="color-dot color-dot--pearl"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slate Gray -->
+        <div class="product-card product-card--gray">
+          <div class="product-card__image">
+            <div class="card-case"></div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__name">The Original Case</p>
+            <p class="product-card__sub">Slate — Bestseller</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">$48.00</span>
+              <button class="btn--card">Shop</button>
+            </div>
+          </div>
+          <div class="quick-add">
+            <span class="quick-add__label">Quick Add</span>
+            <div class="color-dots">
+              <div class="color-dot color-dot--sand"></div>
+              <div class="color-dot color-dot--gray"></div>
+              <div class="color-dot color-dot--magenta"></div>
+              <div class="color-dot color-dot--steel"></div>
+              <div class="color-dot color-dot--pearl"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Magenta -->
+        <div class="product-card product-card--magenta">
+          <div class="product-card__image">
+            <div class="card-case"></div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__name">The Original Case</p>
+            <p class="product-card__sub">Magenta — Fan Favorite</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">$48.00</span>
+              <button class="btn--card">Shop</button>
+            </div>
+          </div>
+          <div class="quick-add">
+            <span class="quick-add__label">Quick Add</span>
+            <div class="color-dots">
+              <div class="color-dot color-dot--sand"></div>
+              <div class="color-dot color-dot--gray"></div>
+              <div class="color-dot color-dot--magenta"></div>
+              <div class="color-dot color-dot--steel"></div>
+              <div class="color-dot color-dot--pearl"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Steel Blue -->
+        <div class="product-card product-card--steel">
+          <div class="product-card__image">
+            <div class="card-case"></div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__name">The Original Case</p>
+            <p class="product-card__sub">Steel Blue — New Drop</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">$48.00</span>
+              <button class="btn--card">Shop</button>
+            </div>
+          </div>
+          <div class="quick-add">
+            <span class="quick-add__label">Quick Add</span>
+            <div class="color-dots">
+              <div class="color-dot color-dot--sand"></div>
+              <div class="color-dot color-dot--gray"></div>
+              <div class="color-dot color-dot--magenta"></div>
+              <div class="color-dot color-dot--steel"></div>
+              <div class="color-dot color-dot--pearl"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pearl -->
+        <div class="product-card product-card--pearl">
+          <div class="product-card__image">
+            <div class="card-case"></div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__name">The Original Case</p>
+            <p class="product-card__sub">Pearl — Classic</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">$48.00</span>
+              <button class="btn--card">Shop</button>
+            </div>
+          </div>
+          <div class="quick-add">
+            <span class="quick-add__label">Quick Add</span>
+            <div class="color-dots">
+              <div class="color-dot color-dot--sand"></div>
+              <div class="color-dot color-dot--gray"></div>
+              <div class="color-dot color-dot--magenta"></div>
+              <div class="color-dot color-dot--steel"></div>
+              <div class="color-dot color-dot--pearl"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <button class="carousel-arrow carousel-arrow--next" id="carouselNext">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. FIND YOUR SHADE — COLOR SWATCHES
+     ============================================================ -->
+<section class="swatches-section" id="swatches">
+  <div class="section-header fade-up">
+    <p class="section-eyebrow">The Palette</p>
+    <h2 class="section-title">Find Your Shade.</h2>
+    <p class="section-sub">Five colors. One standard.</p>
+  </div>
+  <div class="swatch-grid fade-up">
+    <div class="swatch-item active" onclick="selectSwatch(this)">
+      <div class="swatch-circle swatch-circle--sand"></div>
+      <span class="swatch-label">Sand</span>
+    </div>
+    <div class="swatch-item" onclick="selectSwatch(this)">
+      <div class="swatch-circle swatch-circle--gray"></div>
+      <span class="swatch-label">Slate</span>
+    </div>
+    <div class="swatch-item" onclick="selectSwatch(this)">
+      <div class="swatch-circle swatch-circle--magenta"></div>
+      <span class="swatch-label">Magenta</span>
+    </div>
+    <div class="swatch-item" onclick="selectSwatch(this)">
+      <div class="swatch-circle swatch-circle--steel"></div>
+      <span class="swatch-label">Steel Blue</span>
+    </div>
+    <div class="swatch-item" onclick="selectSwatch(this)">
+      <div class="swatch-circle swatch-circle--pearl"></div>
+      <span class="swatch-label">Pearl</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. THE SCIENCE — EDITORIAL SPLIT
+     ============================================================ -->
+<section class="science-section" id="science">
+  <div class="science-left">
+    <p class="science-eyebrow">Why It Matters</p>
+    <h2 class="science-headline">Peptides degrade.<br>Ours don't.</h2>
+    <p class="science-body">CaseTides cases are engineered to maintain optimal temperature, block UV, and create an airtight environment — because your protocol demands precision.</p>
+    <div class="science-features">
+      <div class="science-feature">
+        <div class="science-feature-dot"></div>
+        Airtight seal protects from oxidation
+      </div>
+      <div class="science-feature">
+        <div class="science-feature-dot"></div>
+        UV-blocking shell preserves bioavailability
+      </div>
+      <div class="science-feature">
+        <div class="science-feature-dot"></div>
+        Temperature-stabilizing material construction
+      </div>
+      <div class="science-feature">
+        <div class="science-feature-dot"></div>
+        TSA-compliant and globally travel-ready
+      </div>
+    </div>
+    <a href="#" class="science-link">Learn More →</a>
+  </div>
+  <div class="science-right">
+    <div class="molecule-canvas" id="moleculeCanvas"></div>
+    <div class="science-badge">
+      <span class="science-badge-num">99%</span>
+      <span class="science-badge-label">Degradation prevention rate</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     8. BESTSELLERS GRID
+     ============================================================ -->
+<section class="bestsellers-section" id="bestsellers">
+  <div class="section-header fade-up">
+    <p class="section-eyebrow">Top Picks</p>
+    <h2 class="section-title">Bestsellers.</h2>
+  </div>
+  <div class="bestsellers-grid">
+
+    <div class="bs-card bs-card--1 fade-up">
+      <div class="bs-card__image">
+        <div class="bs-case"></div>
+        <div class="bs-quick-add">
+          <span class="bs-quick-add-title">Quick Add</span>
+          <div class="bs-color-dots">
+            <div class="bs-color-dot" style="background:#B5A99A;"></div>
+            <div class="bs-color-dot" style="background:#7A7A7A;"></div>
+            <div class="bs-color-dot" style="background:#E8175D;"></div>
+            <div class="bs-color-dot" style="background:#5B7290;"></div>
+            <div class="bs-color-dot" style="background:#DEDEDE; border-color:rgba(255,255,255,0.6);"></div>
+          </div>
+          <button class="btn btn--magenta" style="padding:10px 24px; font-size:10px;">Add to Cart</button>
+        </div>
+      </div>
+      <div class="bs-card__info">
+        <p class="bs-card__name">The Original Case — Magenta</p>
+        <p class="bs-card__type">Peptide Storage Case</p>
+        <div class="bs-card__footer">
+          <span class="bs-card__price">$48.00</span>
+          <button class="btn--card">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-card bs-card--2 fade-up">
+      <div class="bs-card__image">
+        <div class="bs-case"></div>
+        <div class="bs-quick-add">
+          <span class="bs-quick-add-title">Quick Add</span>
+          <div class="bs-color-dots">
+            <div class="bs-color-dot" style="background:#B5A99A;"></div>
+            <div class="bs-color-dot" style="background:#7A7A7A;"></div>
+            <div class="bs-color-dot" style="background:#E8175D;"></div>
+            <div class="bs-color-dot" style="background:#5B7290;"></div>
+          </div>
+          <button class="btn btn--magenta" style="padding:10px 24px; font-size:10px;">Add to Cart</button>
+        </div>
+      </div>
+      <div class="bs-card__info">
+        <p class="bs-card__name">The Original Case — Steel Blue</p>
+        <p class="bs-card__type">Peptide Storage Case</p>
+        <div class="bs-card__footer">
+          <span class="bs-card__price">$48.00</span>
+          <button class="btn--card">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-card bs-card--3 fade-up">
+      <div class="bs-card__image">
+        <div class="bs-case"></div>
+        <div class="bs-quick-add">
+          <span class="bs-quick-add-title">Quick Add</span>
+          <div class="bs-color-dots">
+            <div class="bs-color-dot" style="background:#B5A99A;"></div>
+            <div class="bs-color-dot" style="background:#7A7A7A;"></div>
+          </div>
+          <button class="btn btn--magenta" style="padding:10px 24px; font-size:10px;">Add to Cart</button>
+        </div>
+      </div>
+      <div class="bs-card__info">
+        <p class="bs-card__name">The Original Case — Sand</p>
+        <p class="bs-card__type">Peptide Storage Case</p>
+        <div class="bs-card__footer">
+          <span class="bs-card__price">$48.00</span>
+          <button class="btn--card">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-card bs-card--4 fade-up">
+      <div class="bs-card__image">
+        <div class="bs-case"></div>
+        <div class="bs-quick-add">
+          <span class="bs-quick-add-title">Quick Add</span>
+          <div class="bs-color-dots">
+            <div class="bs-color-dot" style="background:#7A7A7A;"></div>
+          </div>
+          <button class="btn btn--magenta" style="padding:10px 24px; font-size:10px;">Add to Cart</button>
+        </div>
+      </div>
+      <div class="bs-card__info">
+        <p class="bs-card__name">The Original Case — Slate</p>
+        <p class="bs-card__type">Peptide Storage Case</p>
+        <div class="bs-card__footer">
+          <span class="bs-card__price">$48.00</span>
+          <button class="btn--card">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-card bs-card--6 fade-up">
+      <div class="bs-card__image">
+        <div class="bs-case" style="width:80px; height:50px; border-radius:8px;"></div>
+        <div class="bs-quick-add">
+          <span class="bs-quick-add-title">One Size</span>
+          <button class="btn btn--magenta" style="padding:10px 24px; font-size:10px;">Add to Cart</button>
+        </div>
+      </div>
+      <div class="bs-card__info">
+        <p class="bs-card__name">The Travel Pouch</p>
+        <p class="bs-card__type">Peptide Travel Accessory</p>
+        <div class="bs-card__footer">
+          <span class="bs-card__price">$28.00</span>
+          <button class="btn--card">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-card bs-card--7 fade-up">
+      <div class="bs-card__image">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <div class="bs-case" style="width:30px; height:72px; border-radius:16px; background: linear-gradient(160deg, #D8D0C8, #A89888);"></div>
+          <div class="bs-case" style="width:30px; height:72px; border-radius:16px; background: linear-gradient(160deg, #D8D0C8, #A89888);"></div>
+          <div class="bs-case" style="width:30px; height:72px; border-radius:16px; background: linear-gradient(160deg, #D8D0C8, #A89888);"></div>
+        </div>
+        <div class="bs-quick-add">
+          <span class="bs-quick-add-title">Bundle Pack</span>
+          <button class="btn btn--magenta" style="padding:10px 24px; font-size:10px;">Add to Cart</button>
+        </div>
+      </div>
+      <div class="bs-card__info">
+        <p class="bs-card__name">The Refill Kit</p>
+        <p class="bs-card__type">3-Pack Vial Inserts</p>
+        <div class="bs-card__footer">
+          <span class="bs-card__price">$22.00</span>
+          <button class="btn--card">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     9. PRESS BAR
+     ============================================================ -->
+<section class="press-section">
+  <p class="press-eyebrow">As Seen In</p>
+  <div class="press-logos">
+    <span class="press-logo">Healthline</span>
+    <div class="press-divider"></div>
+    <span class="press-logo">Well+Good</span>
+    <div class="press-divider"></div>
+    <span class="press-logo">Peptide Society</span>
+    <div class="press-divider"></div>
+    <span class="press-logo">BioHackers Weekly</span>
+    <div class="press-divider"></div>
+    <span class="press-logo">Forbes Health</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     10. TESTIMONIALS
+     ============================================================ -->
+<section class="testimonials-section">
+  <div class="section-header fade-up">
+    <p class="section-eyebrow">Reviews</p>
+    <h2 class="section-title">What Researchers Are Saying.</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-quote">"Finally — a case that takes peptide stability seriously. The airtight seal is unmatched. I've recommended it to everyone in my lab."</p>
+      <div class="testimonial-author">
+        <p class="testimonial-name">Dr. Sarah M.</p>
+        <p class="testimonial-title">Peptide Researcher, Stanford</p>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-quote">"I travel internationally and this case has been a game changer for my BPC-157 protocol. Never had a degradation issue since switching."</p>
+      <div class="testimonial-author">
+        <p class="testimonial-name">James K.</p>
+        <p class="testimonial-title">Biohacker & Protocol Coach</p>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-quote">"The build quality exceeded every expectation. The Magenta one is absolutely stunning — form and function done right."</p>
+      <div class="testimonial-author">
+        <p class="testimonial-name">Alex T.</p>
+        <p class="testimonial-title">Wellness Coach, NYC</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     11. EMAIL SIGNUP
+     ============================================================ -->
+<section class="email-section">
+  <h2 class="email-headline fade-up">Join the Tide.</h2>
+  <p class="email-sub fade-up">Early access, protocol tips, and member-only drops.</p>
+  <div class="email-form fade-up">
+    <input class="email-input" type="email" placeholder="Enter your email address" />
+    <button class="email-submit">Subscribe</button>
+  </div>
+  <p class="email-privacy">No spam. Unsubscribe anytime. We respect your data.</p>
+</section>
+
+<!-- ============================================================
+     12. FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <p class="footer__brand-name">Casetides</p>
+      <p class="footer__brand-tagline">Modern storage for modern biology. Precision-engineered peptide cases for the serious biohacker.</p>
+    </div>
+    <div>
+      <p class="footer__col-title">Shop</p>
+      <ul class="footer__links">
+        <li><a href="#">The Original Case</a></li>
+        <li><a href="#">The Travel Pouch</a></li>
+        <li><a href="#">The Refill Kit</a></li>
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__col-title">Learn</p>
+      <ul class="footer__links">
+        <li><a href="#">The Science</a></li>
+        <li><a href="#">Peptide Guide</a></li>
+        <li><a href="#">Storage 101</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Journal</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__col-title">Connect</p>
+      <div class="social-icons">
+        <div class="social-icon" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </div>
+        <div class="social-icon" title="TikTok">
+          <svg width="12" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.79a4.85 4.85 0 0 1-1.02-.1z"/>
+          </svg>
+        </div>
+        <div class="social-icon" title="Twitter/X">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </div>
+      </div>
+      <ul class="footer__links" style="margin-top:20px;">
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Wholesale</a></li>
+        <li><a href="#">Affiliates</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p class="footer__copy">© 2025 CaseTides. All rights reserved.</p>
+    <div class="footer__legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// ─── PROMO BANNER ROTATION ────────────────────────────────────
+(function() {
+  const msgs = document.querySelectorAll('.promo-message');
+  let current = 0;
+  setInterval(() => {
+    msgs[current].classList.remove('active');
+    current = (current + 1) % msgs.length;
+    msgs[current].classList.add('active');
+  }, 3500);
+})();
+
+// ─── STICKY NAV SHADOW ───────────────────────────────────────
+(function() {
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+})();
+
+// ─── CAROUSEL ─────────────────────────────────────────────────
+(function() {
+  const track = document.getElementById('carouselTrack');
+  const prev  = document.getElementById('carouselPrev');
+  const next  = document.getElementById('carouselNext');
+  const cardW = 280 + 20; // card width + gap
+  let pos = 0;
+  const cards = track.querySelectorAll('.product-card');
+  const maxPos = Math.max(0, cards.length - 4);
+
+  function update() {
+    track.style.transform = `translateX(-${pos * cardW}px)`;
+    prev.style.opacity = pos === 0 ? '0.4' : '1';
+    next.style.opacity = pos >= maxPos ? '0.4' : '1';
+  }
+
+  prev.addEventListener('click', () => { if (pos > 0) { pos--; update(); } });
+  next.addEventListener('click', () => { if (pos < maxPos) { pos++; update(); } });
+  update();
+
+  // Touch/swipe support
+  let startX = 0;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0 && pos < maxPos) { pos++; update(); }
+      if (diff < 0 && pos > 0) { pos--; update(); }
+    }
+  });
+})();
+
+// ─── COLOR SWATCH SELECTION ──────────────────────────────────
+function selectSwatch(el) {
+  document.querySelectorAll('.swatch-item').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ─── MOLECULE ANIMATION ───────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('moleculeCanvas');
+  if (!canvas) return;
+  const nodes = [];
+  const count = 18;
+
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'mol-dot';
+    const size = Math.random() * 10 + 5;
+    const x = Math.random() * 90 + 5;
+    const y = Math.random() * 90 + 5;
+    const delay = Math.random() * 2;
+    dot.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${x}%; top:${y}%;
+      animation-delay:${delay}s;
+      animation-duration:${2.5 + Math.random() * 2}s;
+    `;
+    canvas.appendChild(dot);
+    nodes.push({ el: dot, x, y });
+  }
+
+  // Draw connecting lines
+  nodes.forEach((a, i) => {
+    nodes.slice(i + 1).forEach(b => {
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (dist < 28) {
+        const line = document.createElement('div');
+        line.className = 'mol-line';
+        const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        const len = dist;
+        line.style.cssText = `
+          left:${a.x}%; top:${a.y}%;
+          width:${len}%;
+          transform:rotate(${angle}deg);
+        `;
+        canvas.appendChild(line);
+      }
+    });
+  });
+})();
+
+// ─── SCROLL FADE-IN OBSERVER ─────────────────────────────────
+(function() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up, .testimonial-card').forEach(el => {
+    observer.observe(el);
+  });
+})();
+
+// ─── EMAIL SUBMIT ────────────────────────────────────────────
+(function() {
+  const btn = document.querySelector('.email-submit');
+  const inp = document.querySelector('.email-input');
+  if (!btn || !inp) return;
+  btn.addEventListener('click', () => {
+    if (inp.value.includes('@')) {
+      btn.textContent = '✓ Subscribed';
+      btn.style.background = '#2A7A4A';
+      inp.value = '';
+      setTimeout(() => {
+        btn.textContent = 'Subscribe';
+        btn.style.background = '';
+      }, 3000);
+    } else {
+      inp.style.borderColor = '#E8175D';
+      inp.placeholder = 'Please enter a valid email';
+      setTimeout(() => { inp.style.borderColor = ''; inp.placeholder = 'Enter your email address'; }, 2000);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
